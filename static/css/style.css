@@ -1,0 +1,225 @@
+/* Page background and basic typography */
+:root {
+  --bgColor: #f2f3f5;
+  --cardColor: #ffffff;
+  --lineColor: #d9dbe0;
+  --textColor: #1b1e24;
+  --mutedColor: #5b6170;
+  --accentColor: #0f766e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #ffffff, var(--bgColor));
+  color: var(--textColor);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Outer page spacing */
+.pageShell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* Main app container */
+.mainCard {
+  width: min(1200px, 100%);
+  background: var(--cardColor);
+  border: 1px solid var(--lineColor);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Top navigation area */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--lineColor);
+}
+
+.topBar h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+}
+
+/* Two panel layout */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  padding: 18px;
+}
+
+/* Left planner area */
+.plannerPanel {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+}
+
+/* Filter box style */
+.filterBox {
+  border: 1px solid var(--lineColor);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: fit-content;
+}
+
+.boxTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Week planner card */
+.weekView {
+  border: 1px solid var(--lineColor);
+}
+
+/* Day names row */
+.weekHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--lineColor);
+}
+
+.weekHeader span {
+  text-align: center;
+  padding: 10px 4px;
+  border-right: 1px solid var(--lineColor);
+  font-weight: 600;
+}
+
+.weekHeader span:last-child {
+  border-right: none;
+}
+
+/* Planner body with time and blocks */
+.weekBody {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  min-height: 280px;
+}
+
+.timeCol {
+  border-right: 1px solid var(--lineColor);
+  display: grid;
+  align-content: start;
+}
+
+.timeCol span {
+  height: 70px;
+  padding: 8px;
+  border-bottom: 1px solid var(--lineColor);
+  font-weight: 600;
+  color: var(--mutedColor);
+}
+
+.gridCol {
+  position: relative;
+  background-image:
+    linear-gradient(to right, var(--lineColor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--lineColor) 1px, transparent 1px);
+  background-size: calc(100% / 7) 100%, 100% 70px;
+}
+
+/* Empty state message style for calendar */
+.emptyStateNote {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mutedColor);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Summary area at bottom */
+.summaryStrip {
+  border-top: 1px solid var(--lineColor);
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.summaryStrip p {
+  margin: 0;
+}
+
+/* Right add task form style */
+.formPanel {
+  border: 1px solid var(--lineColor);
+  padding: 16px;
+}
+
+.formPanel h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 32px;
+}
+
+#taskForm {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  border: 1px solid #111;
+  font-size: 16px;
+  padding: 10px;
+  background: #fff;
+}
+
+/* Helper text for voice feature */
+.voiceNote {
+  margin: 0;
+  color: var(--mutedColor);
+  font-size: 14px;
+}
+
+/* Button row */
+.formActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.primaryBtn {
+  background: var(--accentColor);
+  color: #fff;
+  border-color: var(--accentColor);
+}
+
+.ghostBtn,
+.textBtn {
+  background: #fff;
+}
+
+/* Mobile behavior for simple responsiveness */
+@media (max-width: 980px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .plannerPanel {
+    grid-template-columns: 1fr;
+  }
+}

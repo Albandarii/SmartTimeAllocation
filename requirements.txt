@@ -1,0 +1,2 @@
+# Basic dependency for this very simple Flask app
+Flask>=3.0,<4.0

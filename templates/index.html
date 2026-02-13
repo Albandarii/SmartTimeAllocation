@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Basic page setup -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Time Allocation Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <!-- Outer page wrapper -->
+    <div class="pageShell">
+      <!-- Main card for the app -->
+      <div class="mainCard">
+        <!-- Top bar with title and action button -->
+        <header class="topBar">
+          <h1>SMART TIME ALLOCATION TOOL</h1>
+          <button id="openTaskBtn" class="ghostBtn">ADD TASK</button>
+        </header>
+
+        <!-- Two column layout: planner left and form right -->
+        <div class="contentGrid">
+          <!-- Left side planner panel -->
+          <section class="plannerPanel">
+            <!-- Filters area -->
+            <aside class="filterBox">
+              <p class="boxTitle">Filters:</p>
+              <label><input type="checkbox" /> Work</label>
+              <label><input type="checkbox" /> Leisure</label>
+              <label><input type="checkbox" /> Personal Dev</label>
+            </aside>
+
+            <!-- Weekly planner area -->
+            <div class="weekView">
+              <div class="weekHeader">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+              </div>
+
+              <!-- Simple fixed grid placeholder -->
+              <div class="weekBody">
+                <div class="timeCol">
+                  <span>9 AM</span>
+                  <span>10 AM</span>
+                  <span>11 AM</span>
+                  <span>12 PM</span>
+                </div>
+
+                <div class="gridCol">
+                  <!-- Empty message until tasks are fetched from DB -->
+                  <div class="emptyStateNote" id="emptyStateNote">
+                    No tasks scheduled yet
+                  </div>
+                </div>
+              </div>
+
+              <!-- Weekly summary strip -->
+              <div class="summaryStrip">
+                <p>Weekly Summary</p>
+                <p>Work --h - Leisure --h</p>
+                <p>Planned vs Completed: <strong>--%</strong></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Right side add task panel -->
+          <section class="formPanel" id="taskPanel">
+            <h2>ADD NEW TASK</h2>
+            <form id="taskForm">
+              <!-- Task title input -->
+              <label for="taskTitle">Title:</label>
+              <input id="taskTitle" name="taskTitle" type="text" />
+
+              <!-- Category input -->
+              <label for="taskCategory">Category:</label>
+              <select id="taskCategory" name="taskCategory">
+                <option>Work</option>
+                <option>Leisure</option>
+                <option>Personal Development</option>
+              </select>
+
+              <!-- Priority input -->
+              <label for="taskPriority">Priority:</label>
+              <select id="taskPriority" name="taskPriority">
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+
+              <!-- Duration input -->
+              <label for="taskDuration">Estimated Duration:</label>
+              <input id="taskDuration" name="taskDuration" type="text" placeholder="1 hour" />
+
+              <!-- Due date input -->
+              <label for="taskDueDate">Due Date:</label>
+              <input id="taskDueDate" name="taskDueDate" type="date" />
+
+              <!-- Voice helper text -->
+              <button type="button" id="voiceBtn" class="textBtn">Click to speak your task</button>
+              <p id="voiceNote" class="voiceNote">Speech input is optional.</p>
+
+              <!-- Form actions -->
+              <div class="formActions">
+                <button type="submit" class="primaryBtn">SAVE TASK</button>
+                <button type="reset" class="ghostBtn">CANCEL</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
